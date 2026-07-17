@@ -1,0 +1,27 @@
+/* src/app/globals.css */
+/* Import Tailwind's base styles, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import our custom editor styles */
+@import "../styles/editorStyles.css";
+
+/* Global styles */
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-rgb: 30, 30, 30;
+  }
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Optional: Additional global styles can go here */

@@ -1,0 +1,695 @@
+/* src/styles/editorStyles.css */
+/* Target the custom class applied in Editor.tsx */
+
+.tiptap-kb-editor {
+  min-height: 450px; /* Adjust as needed */
+  padding: 1.25rem; /* Increased internal padding */
+  outline: none; /* Ensure no default browser outline */
+  transition: all 0.3s ease;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Ambient mode styling */
+.ambient .tiptap-kb-editor {
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Placeholder styling */
+.tiptap-kb-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd; /* Or use Chakra theme tokens via CSS variables if set up */
+  pointer-events: none;
+  height: 0;
+  opacity: 0.7;
+  font-style: italic;
+  transition: opacity 0.3s ease;
+}
+
+/* KB Note/Warning/Notice Blocks */
+.kb-note-block,
+.kb-warning-block,
+.kb-notice-block {
+  /* Added notice block */
+  border-left-width: 4px;
+  padding: 1rem;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  border-radius: 0.25rem;
+  position: relative;
+  font-style: normal; /* Remove italic - use for emphasis within the block instead */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  color: #000000; /* Ensure text is always black in light mode */
+}
+
+/* KCS Note Block - Blue Info style */
+.kb-note-block {
+  border-color: #3182ce; /* blue-500 */
+  background-color: #ebf8ff; /* blue-50 */
+}
+
+.kb-note-block::before {
+  content: "Note";
+  display: block;
+  font-weight: 600;
+  color: #2b6cb0; /* blue-600 */
+  margin-bottom: 0.5rem;
+  font-size: 1.05em;
+}
+
+/* KCS Warning Block - Orange Alert style */
+.kb-warning-block {
+  border-color: #dd6b20; /* orange-500 */
+  background-color: #fffaf0; /* orange-50 */
+}
+
+.kb-warning-block::before {
+  content: "Warning";
+  display: block;
+  font-weight: 600;
+  color: #c05621; /* orange-600 */
+  margin-bottom: 0.5rem;
+  font-size: 1.05em;
+}
+
+/* KCS Notice Block - Gray "Important" style */
+.kb-notice-block {
+  border-color: #4a5568; /* gray-600 */
+  background-color: #f7fafc; /* gray-50 */
+}
+
+.kb-notice-block::before {
+  content: "Important";
+  display: block;
+  font-weight: 600;
+  color: #2d3748; /* gray-700 */
+  margin-bottom: 0.5rem;
+  font-size: 1.05em;
+}
+
+/* Dark mode styles for note/warning/notice */
+.dark .kb-note-block {
+  border-color: #63b3ed; /* blue-300 */
+  background-color: rgba(26, 54, 93, 0.6); /* blue-900 with transparency */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #ffffff; /* White text in dark mode */
+}
+
+.dark .kb-note-block::before {
+  color: #90cdf4; /* blue-200 */
+}
+
+.dark .kb-warning-block {
+  border-color: #f6ad55; /* orange-300 */
+  background-color: rgba(
+    74,
+    43,
+    15,
+    0.6
+  ); /* A darker orange shade with transparency */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #ffffff; /* White text in dark mode */
+}
+
+.dark .kb-warning-block::before {
+  color: #fbd38d; /* orange-200 */
+}
+
+.dark .kb-notice-block {
+  border-color: #a0aec0; /* gray-400 */
+  background-color: rgba(45, 55, 72, 0.6); /* gray-800 with transparency */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #ffffff; /* White text in dark mode */
+}
+
+.dark .kb-notice-block::before {
+  color: #e2e8f0; /* gray-200 */
+}
+
+/* Ambient mode styles for KCS blocks */
+.ambient .kb-note-block,
+.ambient .kb-warning-block,
+.ambient .kb-notice-block {
+  /* Using backdrop-filter with fallbacks for cross-browser support */
+  background-color: rgba(255, 255, 255, 0.85); /* Base fallback */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  -moz-backdrop-filter: blur(4px);
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ambient .kb-note-block {
+  background-color: rgba(235, 248, 255, 0.7); /* Semi-transparent blue */
+}
+
+.ambient .kb-warning-block {
+  background-color: rgba(255, 250, 240, 0.7); /* Semi-transparent orange */
+}
+
+.ambient .kb-notice-block {
+  background-color: rgba(247, 250, 252, 0.7); /* Semi-transparent gray */
+}
+
+.ambient.dark .kb-note-block {
+  background-color: rgba(
+    26,
+    54,
+    93,
+    0.4
+  ); /* More transparent blue for dark ambient */
+}
+
+.ambient.dark .kb-warning-block {
+  background-color: rgba(
+    74,
+    43,
+    15,
+    0.4
+  ); /* More transparent orange for dark ambient */
+}
+
+.ambient.dark .kb-notice-block {
+  background-color: rgba(
+    45,
+    55,
+    72,
+    0.4
+  ); /* More transparent gray for dark ambient */
+}
+
+/* Add hover effects for better UX */
+.kb-note-block:hover,
+.kb-warning-block:hover,
+.kb-notice-block:hover {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tiptap-kb-editor p.is-editor-empty:first-child:hover::before {
+  opacity: 0.9;
+}
+
+/* Ambient mode placeholder */
+.ambient .tiptap-kb-editor p.is-editor-empty:first-child::before {
+  color: rgba(125, 137, 150, 0.8);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Highlight styling */
+.tiptap-kb-editor mark {
+  background-color: #fff3a3; /* Default yellow highlight */
+  border-radius: 3px;
+  padding: 0.1em 0.2em;
+  box-decoration-break: clone; /* Handle line breaks nicely */
+  transition: background-color 0.3s ease;
+}
+
+.tiptap-kb-editor mark:hover {
+  background-color: #ffe066;
+}
+
+/* Ambient mode highlight */
+.ambient .tiptap-kb-editor mark {
+  background-color: rgba(255, 243, 163, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ambient .tiptap-kb-editor mark:hover {
+  background-color: rgba(255, 224, 102, 0.9);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Improve list spacing within prose */
+.tiptap-kb-editor ul,
+.tiptap-kb-editor ol {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+  padding-left: 1.2em;
+}
+
+.tiptap-kb-editor li {
+  margin-bottom: 0.3em;
+}
+
+.tiptap-kb-editor li > p {
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+}
+
+/* Headings */
+.tiptap-kb-editor h1 {
+  font-size: 1.8em;
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tiptap-kb-editor h2 {
+  font-size: 1.5em;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tiptap-kb-editor h3 {
+  font-size: 1.25em;
+  margin-top: 0.8em;
+  margin-bottom: 0.4em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Blockquote styling */
+.tiptap-kb-editor blockquote {
+  border-left: 3px solid #e2e8f0;
+  padding-left: 1em;
+  font-style: italic;
+  margin: 1em 0;
+  color: #4a5568;
+  transition: all 0.3s ease;
+}
+
+.tiptap-kb-editor blockquote:hover {
+  border-left-color: #cbd5e0;
+  background-color: rgba(237, 242, 247, 0.3);
+}
+
+.ambient .tiptap-kb-editor blockquote {
+  border-left: 3px solid rgba(226, 232, 240, 0.6);
+  background-color: rgba(237, 242, 247, 0.2);
+  backdrop-filter: blur(4px);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ambient .tiptap-kb-editor blockquote:hover {
+  border-left-color: rgba(203, 213, 224, 0.8);
+  background-color: rgba(237, 242, 247, 0.4);
+}
+
+/* Modern floating toolbar styles */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.floating-toolbar {
+  animation: fadeIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -moz-backdrop-filter: blur(8px);
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.85
+  ); /* Fallback for browsers without backdrop-filter */
+  border-radius: 8px;
+  z-index: 100;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.floating-toolbar:hover {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+.floating-toolbar button {
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden; /* For ripple effect */
+  margin: 2px;
+  border-radius: 6px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-toolbar button:hover {
+  transform: translateY(-1px);
+}
+
+.floating-toolbar button:active {
+  transform: translateY(0);
+}
+
+.floating-toolbar .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.5s ease-out;
+  background-color: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+/* Custom styles for the toolbar dividers - more subtle */
+.floating-toolbar hr {
+  height: 1px;
+  margin: 2px 0;
+  opacity: 0.15;
+  border-width: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.dark .floating-toolbar hr {
+  opacity: 0.15;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Menu styling enhancements */
+.floating-toolbar-menu {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  transform-origin: top center;
+  animation: fadeIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Keyboard focus styles for accessibility */
+.floating-toolbar button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--chakra-colors-blue-500),
+    0 0 0 4px rgba(66, 153, 225, 0.3);
+  outline: none;
+  transform: none;
+}
+
+/* Code block styling */
+.tiptap-kb-editor pre {
+  background: #f1f3f5;
+  color: #343a40;
+  font-family: "JetBrainsMono", monospace, "Courier New", Courier;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.tiptap-kb-editor pre code {
+  color: inherit;
+  padding: 0;
+  background: none;
+  font-size: 0.9rem;
+  white-space: pre;
+}
+
+.dark .tiptap-kb-editor pre {
+  background: #2d3748;
+  color: #e2e8f0;
+}
+
+/* Mermaid diagram styling */
+.mermaid-node-view {
+  margin: 1rem 0;
+  position: relative;
+}
+
+.mermaid-wrapper {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.dark .mermaid-wrapper {
+  background: #2d3748;
+  border-color: #4a5568;
+}
+
+.mermaid-render {
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.mermaid-render svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-editor {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  font-family: "JetBrainsMono", monospace, "Courier New", Courier;
+  font-size: 0.9rem;
+  background: #f1f5f9;
+  color: #334155;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.dark .mermaid-editor {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-top-color: #4a5568;
+}
+
+.mermaid-error {
+  padding: 0.75rem;
+  color: #e53e3e;
+  background: #fff5f5;
+  border-bottom: 1px solid #fc8181;
+}
+
+.dark .mermaid-error {
+  color: #fc8181;
+  background: #3b1d1d;
+  border-bottom-color: #9b2c2c;
+}
+
+/* Ambient mode for mermaid */
+.ambient .mermaid-wrapper {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background: rgba(248, 250, 252, 0.7);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ambient.dark .mermaid-wrapper {
+  background: rgba(45, 55, 72, 0.6);
+}
+
+/* Dark mode adjustments for placeholder */
+.dark .tiptap-kb-editor p.is-editor-empty:first-child::before {
+  color: #6c757d; /* Darker placeholder for dark mode */
+}
+
+.dark .tiptap-kb-editor mark {
+  background-color: #fde047; /* Slightly different yellow for dark */
+  color: #333; /* Ensure text contrast on highlight */
+}
+
+/* Dark mode adjustments for floating toolbar */
+.dark .floating-toolbar {
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .floating-toolbar:hover {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Animation keyframes */
+@keyframes fadeInSimple {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Root Cause Analysis Styling */
+.root-cause-analysis {
+  max-width: 100%;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.root-cause-analysis h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #2b6cb0; /* Blue tone */
+  border-bottom: 2px solid #ebf8ff;
+  padding-bottom: 0.5rem;
+}
+
+.root-cause-analysis h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #4a5568;
+}
+
+.root-cause-analysis .analysis-summary {
+  background-color: #f7fafc;
+  border-left: 3px solid #4299e1;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.root-cause-analysis .root-causes-list {
+  margin-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.root-cause-analysis .root-causes-list li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+}
+
+.root-cause-analysis .solution-steps {
+  background-color: #f0fff4;
+  border-left: 3px solid #48bb78;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  border-radius: 0.375rem;
+}
+
+/* Dark mode for root cause analysis */
+.dark .root-cause-analysis h2 {
+  color: #63b3ed;
+  border-bottom-color: #2d3748;
+}
+
+.dark .root-cause-analysis h3 {
+  color: #e2e8f0;
+}
+
+.dark .root-cause-analysis .analysis-summary {
+  background-color: #2d3748;
+  border-left-color: #3182ce;
+}
+
+.dark .root-cause-analysis .solution-steps {
+  background-color: #1a202c;
+  border-left-color: #38a169;
+}
+
+.dark .floating-toolbar .ripple {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.dark .floating-toolbar-menu {
+  background-color: rgba(23, 25, 35, 0.9);
+  border-color: rgba(55, 65, 81, 0.6);
+}
+
+/* Ambient mode adjustments for smoother transitions */
+.ambient .floating-toolbar {
+  transition: all 0.3s ease;
+  animation: fadeIn 0.35s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ambient .floating-toolbar button {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Active state enhancements */
+.floating-toolbar button[data-active="true"],
+.floating-toolbar button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgba(66, 153, 225, 0.5);
+}
+
+.floating-toolbar button[data-active="true"]::before,
+.floating-toolbar button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    rgba(66, 153, 225, 0.2) 0%,
+    rgba(66, 153, 225, 0) 60%
+  );
+  z-index: -1;
+}
+
+.dark .floating-toolbar button[data-active="true"],
+.dark .floating-toolbar button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgba(99, 179, 237, 0.5);
+}
+
+.dark .floating-toolbar button[data-active="true"]::before,
+.dark .floating-toolbar button[aria-pressed="true"]::before {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 179, 237, 0.2) 0%,
+    rgba(99, 179, 237, 0) 60%
+  );
+}

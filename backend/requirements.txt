@@ -1,0 +1,42 @@
+# kb-dojo-backend/requirements.txt
+# Core FastAPI framework and ASGI server
+fastapi
+uvicorn[standard]  # Includes websockets and other performance dependencies
+websockets  # Explicitly include websockets for WebSocket support
+
+# Pydantic for data validation and settings management (core dependency of FastAPI)
+pydantic
+
+# OpenAI SDKs for AI features
+# Use specific versions for stability, based on plan guidance
+openai>=1.78.0
+openai-agents>=0.2.8
+
+# Azure AI SDKs (optional, for Azure deployment)
+azure-identity>=1.15.0  # For Azure AD authentication
+# Note: openai SDK includes Azure OpenAI support
+
+# HTTP client libraries (openai depends on httpx)
+httpx
+python-multipart
+
+# Environment variable management (good practice)
+python-dotenv>=1.0.0,<2.0.0
+
+# Utility packages
+packaging>=23.0  # For version comparison
+
+# Markdown processing for rendering agent responses
+markdown-it-py>=3.0.0,<4.0.0
+
+# Optional: For development linting/formatting (Not strictly required by runtime)
+black
+flake8
+pre-commit>=3.7.0
+numpy
+
+# Testing dependencies
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0

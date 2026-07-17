@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+.env
+.env.*
+
+# Python cache / build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.pyo
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+installer/
+pip-wheel-metadata/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local logs
+logs/
+*.log
+
+# Misc
+*.pid
+.DS_Store

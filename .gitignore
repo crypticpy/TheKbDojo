@@ -1,0 +1,45 @@
+# Root workspace ignores
+.env
+.env.*.local
+node_modules/
+*.egg-info/
+
+# Tool caches
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local agent/assistant workspaces
+.claude/
+.pnotes/
+
+# Runtime data
+/uploads/
+backend/uploads/
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+.history/
+.crush/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs
+*.log
+
+# Temp files
+.temp/
+.tmp/
+*.tmp
